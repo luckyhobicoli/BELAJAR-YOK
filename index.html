@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belajar Koding Bersama-Sama</title>
+<style>
+:root{--bg:#efe6d8;--o1:#a9c4a0;--o2:#f0b996;--o3:#9fb8c9;--glass:rgba(255,252,246,.5);--edge:rgba(255,255,255,.7);--text:#2b2620;--sub:#5d554a;--acc:#b5532f;--ok:#3f7d4e;--code:#2b2823;--codet:#f1e8d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1b18;--o1:#3c5a42;--o2:#6e4630;--o3:#2f4656;--glass:rgba(255,248,235,.07);--edge:rgba(255,240,215,.16);--text:#f0e8da;--sub:#b9ae9c;--acc:#e58a5f;--ok:#8cc79a;--code:#12110f}}
+:root[data-theme="dark"]{--bg:#1d1b18;--o1:#3c5a42;--o2:#6e4630;--o3:#2f4656;--glass:rgba(255,248,235,.07);--edge:rgba(255,240,215,.16);--text:#f0e8da;--sub:#b9ae9c;--acc:#e58a5f;--ok:#8cc79a;--code:#12110f}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;height:100%;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--bg);overflow:hidden}
+.blob{position:fixed;z-index:0;filter:blur(70px);opacity:.75}
+.b1{width:55vmax;height:48vmax;background:var(--o1);top:-14vmax;left:-18vmax;border-radius:58% 42% 61% 39%}
+.b2{width:48vmax;height:52vmax;background:var(--o2);top:30vh;right:-22vmax;border-radius:41% 59% 45% 55%}
+.b3{width:44vmax;height:40vmax;background:var(--o3);bottom:-16vmax;left:8vmax;border-radius:63% 37% 52% 48%}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:20px;backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 22px rgba(60,40,20,.1)}
+.app{position:relative;z-index:1;height:100%;max-width:760px;margin:0 auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+header{padding:12px 16px;flex:none}
+.top{display:flex;align-items:center;gap:12px}
+.av{width:42px;height:42px;flex:none;border-radius:50% 46% 52% 48%;background:var(--o2);border:1.5px solid var(--text);display:grid;place-items:center}
+.av svg{width:28px;height:28px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:19px;margin:0}
+header p{margin:2px 0 0;font-size:13px;color:var(--sub)}
+.bar{height:5px;border-radius:9px;background:rgba(120,100,70,.2);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:9px;transition:width .6s}
+.tabs{flex:none;display:flex;gap:4px;padding:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{scroll-snap-align:center;flex:none;border:0;padding:9px 14px;border-radius:14px;background:transparent;color:var(--sub);font:600 14px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.tab.on{background:rgba(255,255,255,.35);color:var(--text);box-shadow:inset 0 0 0 1px var(--edge)}
+.panel{flex:1;min-height:0;overflow:hidden;display:flex}
+.scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:20px 18px 28px;scrollbar-width:thin;scrollbar-color:rgba(120,100,70,.45) transparent;-webkit-mask-image:linear-gradient(transparent 0,#000 14px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(transparent 0,#000 14px,#000 calc(100% - 22px),transparent 100%)}
+.scroll::-webkit-scrollbar{width:6px}.scroll::-webkit-scrollbar-thumb{background:rgba(120,100,70,.45);border-radius:9px}
+.scroll h2{margin:0 0 6px;font-size:23px}
+.scroll p{line-height:1.65;color:var(--sub);margin:8px 0;font-size:15px}
+.say{display:flex;gap:10px;align-items:flex-start;margin:14px 0;padding:12px 14px;border-left:3px solid var(--acc);background:rgba(255,255,255,.22);border-radius:4px 14px 14px 4px}
+.say b{font-family:Georgia,serif;font-size:14px;color:var(--acc)}
+.say span{font-size:14.5px;line-height:1.55}
+label.t{font-size:12px;color:var(--sub);display:block;margin:16px 0 6px;font-weight:700;letter-spacing:.06em}
+textarea{width:100%;height:170px;border-radius:12px;border:1px solid var(--edge);background:var(--code);color:var(--codet);font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;padding:12px;resize:vertical;tab-size:2}
+pre.out{margin:0;padding:12px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.25);font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-x:auto}
+iframe{width:100%;height:160px;border:1px solid var(--edge);border-radius:12px;background:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.btn{border:1px solid var(--edge);background:rgba(255,255,255,.3);color:var(--text);padding:9px 15px;border-radius:12px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.btn.main{background:var(--acc);color:#fff;border-color:transparent}
+.btn:active{transform:translateY(1px)}
+.msg{font-size:14px;line-height:1.5;margin-top:6px;color:var(--sub)}
+.ok{color:var(--ok);font-weight:700}
+.quiz button{display:block;width:100%;text-align:left;margin:6px 0}
+.quiz .good{background:rgba(63,125,78,.3)}.quiz .bad{background:rgba(181,83,47,.28)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat{padding:12px 8px;border-radius:14px;background:rgba(255,255,255,.28);border:1px solid var(--edge);text-align:center}
+.stat b{display:block;font-family:Georgia,serif;font-size:24px}
+.stat span{font-size:12px;color:var(--sub)}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--edge)}
+.item span{flex:1;font-size:14.5px}
+.item em{font-style:normal;font-size:12.5px;color:var(--sub)}
+.item em.ok{color:var(--ok)}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="app">
+  <header class="glass">
+    <div class="top">
+      <div class="av"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 13.5c.8-1 2-1 2.8 0M20 13.5c.8-1 2-1 2.8 0M10 20c3 3.2 9 3.2 12 0"/></svg></div>
+      <div><h1>Belajar Koding Bersama-Sama</h1><p>Bareng Sadz. Pelan-pelan aja, yang penting jalan.</p></div>
+    </div>
+    <div class="bar"><i id="pb"></i></div>
+  </header>
+  <nav class="glass tabs" id="tabs"></nav>
+  <section class="glass panel"><div class="scroll" id="lesson"></div></section>
+</div>
+<script>
+var L=[
+{n:"HTML",t:"HTML, kerangka halaman",live:1,say:"Oke, mulai dari yang paling dasar. HTML itu kerangka web, kayak rangka rumah sebelum dicat. Ubah tulisan di bawah terus lihat apa yang berubah.",
+ body:"Tiap tag biasanya punya pembuka dan penutup, misalnya <h1> dan </h1>. Yang di tengah itu isinya.",
+ code:"<h1>Halo dunia</h1>\n<p>Ini halaman pertamaku.</p>",
+ task:"Coba: ganti judulnya jadi namamu, terus tambahin satu tag <button>.",
+ check:function(c){return /<button/i.test(c)&&/<h1>(?!Halo dunia)/i.test(c)},
+ q:{a:"Tag mana yang dipakai buat judul besar?",o:["<p>","<h1>","<img>"],c:1}},
+{n:"CSS",t:"CSS, urusan tampilan",live:1,say:"Kalau HTML itu rangka, CSS itu cat dan dekorasinya. Warna, ukuran huruf, jarak, semua diatur di sini.",
+ body:"Polanya selalu mirip: nama elemen, lalu kurung kurawal, lalu aturan di dalamnya.",
+ code:"<style>\n  body { background: #fdf3e3; }\n  h1 { color: tomato; }\n  p { font-size: 22px; }\n</style>\n<h1>Halo</h1>\n<p>Aku lagi belajar CSS</p>",
+ task:"Coba: jadiin warna h1 jadi blue.",
+ check:function(c){return /h1\s*\{[^}]*color\s*:\s*blue/i.test(c)},
+ q:{a:"Properti buat ngubah warna tulisan?",o:["color","font","border"],c:0}},
+{n:"JavaScript",t:"JavaScript, bikin halaman bereaksi",live:1,say:"Ini bagian yang bikin web bisa dipencet dan merespons. Klik tombolnya di hasil dulu, baru utak-atik kodenya.",
+ body:"Ada variabel (tempat nyimpen nilai) dan fungsi (kumpulan perintah yang dipanggil saat tombol diklik).",
+ code:"<button onclick=\"hitung()\">Klik aku</button>\n<p id=\"hasil\">0</p>\n<script>\n  var n = 0;\n  function hitung(){\n    n = n + 1;\n    document.getElementById('hasil').textContent = n;\n  }\n<\/script>",
+ task:"Coba: bikin tiap klik nambah 2, bukan 1.",
+ check:function(c){return /n\s*=\s*n\s*\+\s*2|n\s*\+=\s*2/.test(c)},
+ q:{a:"Kata apa yang dipakai buat bikin variabel (gaya lama)?",o:["var","tag","href"],c:0}},
+{n:"Python",t:"Python, bahasa yang enak dibaca",say:"Python itu ramah buat pemula, hampir kayak nulis kalimat biasa. Spasi di depan baris itu penting, jadi jangan sembarangan.",
+ body:"Python jalan di komputer atau server, bukan di browser. Jadi di sini kamu lihat contoh hasilnya, dan kalau mau nyoba beneran, salin kodenya ke komputermu atau layanan coding online.",
+ code:"nama = \"Sadz\"\nfor i in range(3):\n    print(\"Halo\", nama, i)",
+ out:"Halo Sadz 0\nHalo Sadz 1\nHalo Sadz 2",
+ task:"Coba: ubah range(3) jadi range(5), lalu cek. Hasilnya nanti jadi 5 baris.",
+ check:function(c){return /range\(\s*5\s*\)/.test(c)},
+ q:{a:"Fungsi buat menampilkan teks di Python?",o:["print","echo","write"],c:0}},
+{n:"PHP",t:"PHP, otak di balik banyak website",say:"PHP jalan di server dan sering dipakai buat bikin website yang punya login, data, dan semacamnya. Variabelnya selalu diawali tanda dolar.",
+ body:"Kode PHP ditaruh di antara <?php dan penutupnya. Sama seperti Python, ini jalan di server, jadi di sini ditampilkan contoh hasilnya.",
+ code:"<?php\n$nama = \"Sadz\";\necho \"Halo, \" . $nama . \"!\";",
+ out:"Halo, Sadz!",
+ task:"Coba: tambahin satu baris echo lagi di bawahnya.",
+ check:function(c){return /echo[\s\S]*echo/.test(c)},
+ q:{a:"Variabel di PHP diawali simbol apa?",o:["$","@","#"],c:0}},
+{n:"SQL",t:"SQL, ngobrol sama database",say:"SQL dipakai buat minta data dari database. Bayangin database itu lemari arsip, dan SQL itu cara kamu bilang ke petugasnya mau ambil yang mana.",
+ body:"SELECT memilih kolom, FROM menentukan tabel, WHERE menyaring baris, ORDER BY mengurutkan.",
+ code:"SELECT nama, nilai\nFROM siswa\nWHERE nilai > 80\nORDER BY nilai DESC;",
+ out:"nama   | nilai\n-------+------\nRani   | 95\nBayu   | 88\nSadz   | 84",
+ task:"Coba: ubah syaratnya jadi nilai > 70.",
+ check:function(c){return /nilai\s*>\s*70/.test(c)},
+ q:{a:"Perintah SQL buat mengambil data?",o:["SELECT","DROP","SAVE"],c:0}}
+];
+var cur="d",done={};
+var S={runs:0,quiz:{},days:[]};
+try{done=JSON.parse(localStorage.getItem("sadz_done")||"{}")}catch(e){}
+try{var s0=JSON.parse(localStorage.getItem("sadz_stats")||"null");if(s0)S=s0}catch(e){}
+function save(){try{localStorage.setItem("sadz_done",JSON.stringify(done))}catch(e){}}
+function today(d){return (d||new Date()).toLocaleDateString("en-CA")}
+function touch(){var t=today();if(S.days.indexOf(t)<0)S.days.push(t);try{localStorage.setItem("sadz_stats",JSON.stringify(S))}catch(e){}}
+function streak(){var n=0,d=new Date();if(S.days.indexOf(today(d))<0)d.setDate(d.getDate()-1);while(S.days.indexOf(today(d))>=0){n++;d.setDate(d.getDate()-1)}return n}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function prog(){document.getElementById("pb").style.width=(Object.keys(done).length/L.length*100)+"%"}
+function tabs(){var h='<button class="tab'+(cur==="d"?" on":"")+'" data-i="d">Dashboard</button>';L.forEach(function(l,i){h+='<button class="tab'+(i==cur?" on":"")+'" data-i="'+i+'">'+(done[i]?"✓ ":"")+l.n+"</button>"});var t=document.getElementById("tabs");t.innerHTML=h;t.onclick=function(e){var i=e.target.getAttribute("data-i");if(i!==null){cur=(i==="d")?"d":+i;render()}};var on=t.querySelector(".on");if(on&&on.scrollIntoView)try{on.scrollIntoView({inline:"center",block:"nearest"})}catch(_){}}
+function render(){
+ tabs();prog();var el=document.getElementById("lesson");el.scrollTop=0;
+ if(cur==="d"){dash();return}
+ var l=L[cur];
+ el.innerHTML='<h2>'+esc(l.t)+'</h2><div class="say"><b>Sadz:</b><span>'+esc(l.say)+'</span></div><p>'+esc(l.body)+'</p>'+
+ '<label class="t">KODE, BOLEH DIEDIT</label><textarea id="code" spellcheck="false"></textarea>'+
+ '<div class="row">'+(l.live?'<button class="btn main" id="run">Jalankan</button>':'')+'<button class="btn" id="reset">Kembalikan</button><button class="btn'+(l.live?'':' main')+'" id="chk">Cek jawabanku</button></div>'+
+ '<div class="msg" id="msg">'+esc(l.task)+'</div>'+
+ (l.live?'<label class="t">HASIL</label><iframe id="pv" sandbox="allow-scripts"></iframe>':'<label class="t">CONTOH HASIL</label><pre class="out">'+esc(l.out)+'</pre>')+
+ '<label class="t">KUIS SINGKAT</label><div class="quiz" id="qz"><p style="margin:0 0 6px;color:var(--text)">'+esc(l.q.a)+'</p></div>'+
+ '<div class="row"><button class="btn" id="th">Ganti terang/gelap</button></div>';
+ var ta=document.getElementById("code");ta.value=l.code;
+ function run(){if(l.live)document.getElementById("pv").srcdoc=ta.value}
+ run();
+ if(l.live)document.getElementById("run").onclick=function(){S.runs++;touch();run()};
+ document.getElementById("reset").onclick=function(){ta.value=l.code;run()};
+ document.getElementById("chk").onclick=function(){var m=document.getElementById("msg");run();
+  if(l.check(ta.value)){m.innerHTML='<span class="ok">Nah, udah bener. Lanjut ke materi berikutnya kalau mau.</span>';done[cur]=1;save();touch();tabs();prog()}
+  else m.textContent="Belum pas, tapi dekat kok. "+l.task};
+ var q=document.getElementById("qz");
+ l.q.o.forEach(function(o,i){var b=document.createElement("button");b.className="btn";b.textContent=o;b.onclick=function(){b.className="btn "+(i==l.q.c?"good":"bad");if(i==l.q.c){S.quiz[cur]=1;touch()}};q.appendChild(b)});
+ document.getElementById("th").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(r.getAttribute("data-theme")!=="light"&&matchMedia("(prefers-color-scheme:dark)").matches);r.setAttribute("data-theme",d?"light":"dark")};
+}
+function st(v,t){return '<div class="stat"><b>'+v+'</b><span>'+t+'</span></div>'}
+function dash(){
+ var k=Object.keys(done).length,q=Object.keys(S.quiz).length,nx=-1;
+ L.forEach(function(l,i){if(nx<0&&!done[i])nx=i});
+ var h='<h2>Dashboard</h2><p>'+(k==L.length?"Semua materi sudah kamu selesaikan. Mantap.":"Ini ringkasan belajarmu sejauh ini.")+'</p>'+
+ '<div class="stats">'+st(Math.round(k/L.length*100)+"%","Progres")+st(k+"/"+L.length,"Materi selesai")+st(q+"/"+L.length,"Kuis benar")+st(S.runs,"Kode dijalankan")+st(streak(),"Hari beruntun")+st(S.days.length,"Total hari belajar")+'</div>'+
+ '<div class="say"><b>Sadz:</b><span>'+(nx>=0?"Berikutnya "+L[nx].t+". Sepuluh menit sehari juga udah cukup.":"Mau latihan lagi? Tinggal buka materi mana pun dari daftar di bawah.")+'</span></div>'+
+ '<label class="t">MATERI</label>';
+ L.forEach(function(l,i){h+='<div class="item"><span>'+esc(l.t)+'</span><em class="'+(done[i]?"ok":"")+'">'+(done[i]?"Selesai":"Belum")+'</em><button class="btn" data-go="'+i+'">'+(done[i]?"Ulangi":"Buka")+'</button></div>'});
+ h+='<div class="row"><button class="btn" id="rs">Reset progres</button></div>';
+ var el=document.getElementById("lesson");el.innerHTML=h;
+ Array.prototype.forEach.call(el.querySelectorAll("[data-go]"),function(b){b.onclick=function(){cur=+b.getAttribute("data-go");render()}});
+ var rs=document.getElementById("rs"),sure=false;
+ rs.onclick=function(){if(!sure){sure=true;rs.textContent="Yakin? Tap sekali lagi";return}S={runs:0,quiz:{},days:[]};done={};save();touch();render()};
+}
+touch();
+render();
+</script>
+</body>
+</html>
